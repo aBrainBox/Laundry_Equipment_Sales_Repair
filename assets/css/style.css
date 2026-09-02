@@ -360,8 +360,13 @@ button {
   text-align: center;
 }
 
-.section-header .tech-badge {
+.section-header .tech-badge,
+div:has(> .section-title) > .tech-badge {
   margin-bottom: 0.75rem;
+  display: flex;
+  width: max-content;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .section-title {
@@ -1309,7 +1314,7 @@ button {
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
@@ -1560,7 +1565,7 @@ button {
 
 .meta-row {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   font-size: 0.9rem;
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 0.5rem;
@@ -1767,10 +1772,10 @@ button {
   margin-bottom: 1.25rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--border-color);
+  margin-top: auto;
 }
 
 .product-card-footer {
-  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2907,5 +2912,51 @@ button {
 
   .about-stats-grid {
     text-align: center;
+  }
+}
+
+/* ==========================================================================
+   SERVICE PAGE MAINTENANCE SECTION GRID FIX
+   ========================================================================== */
+.service-maintenance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3.5rem;
+}
+
+@media (max-width: 768px) {
+  .service-maintenance-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .service-maintenance-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0.5rem;
+  }
+  .service-maintenance-content p {
+    text-align: center;
+  }
+  .service-maintenance-content ul {
+    align-items: center;
+    text-align: center;
+    padding-left: 0;
+    width: 100%;
+  }
+  .service-maintenance-content li {
+    justify-content: center;
+    text-align: center;
+  }
+  .service-maintenance-content h2.section-title {
+    margin-left: auto;
+    margin-right: auto;
+    word-wrap: break-word;
+    font-size: 1.75rem; /* slightly smaller to guarantee fit on 360px */
+  }
+  .service-maintenance-content .btn {
+    margin-left: auto;
+    margin-right: auto;
   }
 }
